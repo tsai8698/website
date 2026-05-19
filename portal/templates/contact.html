@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5 mb-5">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold display-6"><i class="fa-solid fa-envelope-open-text text-primary"></i> 聯絡我們</h2>
+        <p class="text-muted">有任何關於「風雲客棧」或 USR 實踐計畫的疑問？歡迎隨時與我們聯繫。</p>
+        <hr class="mx-auto" style="width: 80px; border: 2px solid #0d6efd;">
+    </div>
+
+    <div class="row g-5">
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-lg p-4 rounded-4">
+                <h4 class="fw-bold mb-4">線上留言</h4>
+                <form>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">您的姓名</label>
+                        <input type="text" class="form-control bg-light border-0" placeholder="請輸入姓名">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">電子郵件</label>
+                        <input type="email" class="form-control bg-light border-0" placeholder="name@example.com">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">留言內容</label>
+                        <textarea class="form-control bg-light border-0" rows="5" placeholder="請輸入您的意見或需求..."></textarea>
+                    </div>
+                    <div class="d-grid">
+                        <button type="button" class="btn btn-primary btn-lg rounded-pill" onclick="alert('感謝您的留言！(此為演示功能)')">
+                            <i class="fa-solid fa-paper-plane me-2"></i>送出留言資料
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="ps-lg-4">
+                <div class="mb-5">
+                    <h4 class="fw-bold mb-4">聯絡資訊</h4>
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="flex-shrink-0 bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 45px; height: 45px;">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div class="ms-3">
+                            <h6 class="fw-bold mb-0">實踐場域</h6>
+                            <small class="text-muted">雲林縣口湖鄉水井村</small>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="flex-shrink-0 bg-success text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 45px; height: 45px;">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <div class="ms-3">
+                            <h6 class="fw-bold mb-0">聯絡電話</h6>
+                            <small class="text-muted">05-6315979 (虎科大 USR 辦公室)</small>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="flex-shrink-0 bg-info text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 45px; height: 45px;">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                        <div class="ms-3">
+                            <h6 class="fw-bold mb-0">服務時間</h6>
+                            <small class="text-muted">週一至週五 08:30 - 17:30</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rounded-4 overflow-hidden shadow-sm border" style="height: 250px;">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14624.965700201463!2d120.1704616!3d23.595679!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x346e9a7e674092d3%3A0xe03a7467674092d3!2z6Zuy5p6X57ij5Y-j5rmW6YSJ5rC05LqV5p2R!5e0!3m2!1szh-TW!2stw!4v1713220000000!5m2!1szh-TW!2stw" 
+                            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

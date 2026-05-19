@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}關於風雲客棧 | 風雲客棧{% endblock %}
+{% block content %}
+<!-- 標題區 -->
+<div class="text-center mb-5">
+    <h2 class="fw-bold">
+        <i class="fa-solid fa-house-chimney text-success"></i> 關於風雲客棧
+    </h2>
+    <p class="text-muted mt-2">一個連結在地文化、科技農業與人文關懷的數位入口</p>
+    <hr style="width:60px; border-top:3px solid #11CAA0; margin:1rem auto 0;">
+</div>
+
+<!-- 什麼是風雲客棧 -->
+<div class="row align-items-center mb-5 g-4">
+    <div class="col-md-6">
+        <h4 class="fw-bold mb-3">🏡 什麼是風雲客棧？</h4>
+        <p>「風雲客棧」是國立虎尾科技大學 USR（大學社會責任）計畫的實踐場域，位於雲林縣口湖鄉水井村。</p>
+        <p>這裡不只是一個空間，更是大學師生與在地居民共同編織故事、傳承文化、創新產業的聚合點。</p>
+        <p>透過數位平台，我們希望讓更多人看見水井村的故事，也讓在地居民的努力被記錄與傳承。</p>
+    </div>
+    <div class="col-md-6 text-center">
+        <img src="{% static '555506819_25009797495327565_3866359294427831530_n.jpg' %}"
+             class="img-fluid rounded-4 shadow"
+             alt="水井村風景"
+             style="max-height:320px; object-fit:cover; width:100%;">
+    </div>
+</div>
+
+<hr class="my-5">
+
+<!-- 三大核心理念 -->
+<h4 class="fw-bold text-center mb-4">💡 三大核心理念</h4>
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm p-4 text-center">
+            <i class="fa-solid fa-book-open fa-3x mb-3" style="color:#11CAA0;"></i>
+            <h5 class="fw-bold">文化傳承</h5>
+            <p class="small text-muted">
+                記錄水井村百年鑿井技藝、水井三寶傳說與在地信仰，
+                讓珍貴的地方文化不因時代變遷而消失。
+            </p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm p-4 text-center">
+            <i class="fa-solid fa-microchip fa-3x mb-3" style="color:#003049;"></i>
+            <h5 class="fw-bold">科技賦能</h5>
+            <p class="small text-muted">
+                導入 AIoT 智慧養殖、水質監測與 AI 樹藝展示，
+                幫助農漁民以科技提升生產效率與生活品質。
+            </p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm p-4 text-center">
+            <i class="fa-solid fa-people-group fa-3x mb-3" style="color:#f4a261;"></i>
+            <h5 class="fw-bold">社區共好</h5>
+            <p class="small text-muted">
+                師生走入田間，與居民共同舉辦體驗活動，
+                從不蒜花手作到機器人課程，創造跨世代的互動與連結。
+            </p>
+        </div>
+    </div>
+</div>
+
+<hr class="my-5">
+
+<!-- 計畫時間軸 -->
+<h4 class="fw-bold text-center mb-4">📅 計畫發展歷程</h4>
+<div class="row justify-content-center mb-5">
+    <div class="col-md-8">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item d-flex gap-3 py-3">
+                <span class="badge rounded-pill text-bg-success align-self-start mt-1">2020</span>
+                <span>虎科大 USR 計畫啟動，師生首次進駐水井村進行田野調查。</span>
+            </li>
+            <li class="list-group-item d-flex gap-3 py-3">
+                <span class="badge rounded-pill text-bg-primary align-self-start mt-1">2022</span>
+                <span>建置智慧養殖感測系統，完成水井村光雕牆 AR 導覽設計。</span>
+            </li>
+            <li class="list-group-item d-flex gap-3 py-3">
+                <span class="badge rounded-pill text-bg-warning align-self-start mt-1">2024</span>
+                <span>推出 OTTO 機器人偏鄉教育計畫，培訓種子教師深入校園。</span>
+            </li>
+            <li class="list-group-item d-flex gap-3 py-3">
+                <span class="badge rounded-pill align-self-start mt-1" style="background:#11CAA0;">2026</span>
+                <span>風雲客棧數位平台正式上線，整合文化、活動與科技成果。</span>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<!-- 探索更多 -->
+<div class="rounded-4 p-5 text-white text-center mb-3"
+     style="background: linear-gradient(135deg, #003049, #11CAA0);">
+    <h4 class="fw-bold mb-3">想深入了解水井村？</h4>
+    <p class="mb-4">從歷史故事、AIoT 科技到互動導覽，每個頁面都有精彩內容等你探索。</p>
+    <div class="d-flex flex-wrap justify-content-center gap-3">
+        <a href="{% url 'story' %}" class="btn btn-light px-4">
+            <i class="fa-solid fa-book me-1"></i> 水井故事
+        </a>
+        <a href="{% url 'aiot' %}" class="btn btn-outline-light px-4">
+            <i class="fa-solid fa-microchip me-1"></i> AIoT 科技
+        </a>
+        <a href="{% url 'event_list' %}" class="btn btn-outline-light px-4">
+            <i class="fa-solid fa-calendar me-1"></i> 活動資訊
+        </a>
+    </div>
+</div>
+
+{% endblock %}

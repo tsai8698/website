@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}風雲客棧數位入口平台{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+:root {
+    --primary-color: #003049;
+    --accent-color: #11CAA0;
+}
+body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background-color: #fdfdfd;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+.navbar {
+    background-color: var(--primary-color) !important;
+    font-weight: 500;
+}
+.navbar .nav-link.active {
+    color: var(--accent-color) !important;
+    font-weight: 700;
+}
+.btn-primary {
+    background-color: var(--primary-color);
+    border: none;
+    border-radius: 50px;
+    padding: 10px 25px;
+}
+.card {
+    border: none;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+}
+.history-card p, .timeline-item p {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.1rem;
+}
+
+/* ── Footer ── */
+.site-footer {
+    background-color: #001f33;
+    color: #ccc;
+    font-size: 0.9rem;
+    margin-top: auto;
+}
+.site-footer h6 {
+    color: var(--accent-color);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.8rem;
+}
+.site-footer a {
+    color: #adb5bd;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+.site-footer a:hover {
+    color: var(--accent-color);
+}
+.site-footer ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.site-footer ul li {
+    margin-bottom: 0.4rem;
+}
+.site-footer ul li::before {
+    content: "›  ";
+    color: var(--accent-color);
+}
+.footer-bottom {
+    background-color: #001220;
+    color: #6c757d;
+    font-size: 0.8rem;
+}
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark shadow-sm">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'home' %}">
+            <i class="fa-solid fa-house-chimney"></i> 風雲客棧
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+<ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+    <li class="nav-item">
+        <a class="nav-link" href="{% url 'home' %}">首頁</a>
+    </li>
+
+    <li class="nav-item">
+        <a class="nav-link" href="{% url 'introduction' %}">關於</a>
+    </li>
+
+    <li class="nav-item">
+        <a class="nav-link" href="{% url 'story' %}">水井故事</a>
+    </li>
+
+    <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" id="usrDropdown" role="button" data-bs-toggle="dropdown">
+           USR 特色
+        </a>
+        <ul class="dropdown-menu shadow-sm border-0">
+            <li><a class="dropdown-item" href="{% url 'aiot' %}">AIoT 科技連結</a></li>
+            <li><a class="dropdown-item" href="{% url 'nfu_efforts' %}">師生努力過程</a></li>
+            <li><a class="dropdown-item" href="{% url 'ar_guide' %}">AR / 互動導覽</a></li>
+        </ul>
+    </li>
+
+    <li class="nav-item">
+        <a class="nav-link" href="{% url 'event_list' %}">活動資訊</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="{% url 'contact' %}">聯絡我們</a>
+    </li>
+</ul>
+            <a href="/admin" class="btn btn-outline-light btn-sm">
+                <i class="fa-solid fa-lock me-1"></i>管理員登入
+            </a>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4 mb-5">
+    {% block content %}
+    {% endblock %}
+</div>
+
+<!-- ════════════════ FOOTER ════════════════ -->
+<footer class="site-footer pt-5 pb-3">
+    <div class="container">
+        <div class="row gy-4">
+
+            <!-- 欄1：關於計畫 -->
+            <div class="col-12 col-md-4">
+                <h6><i class="fa-solid fa-house-chimney me-1"></i> 風雲客棧</h6>
+                <p style="line-height:1.8;">
+                    國立虎尾科技大學 USR 計畫實踐場域，
+                    結合在地文化、智慧農業與科技教育，
+                    打造水井村數位入口平台。
+                </p>
+                <p class="mb-0">
+                    <i class="fa-solid fa-location-dot me-1" style="color:var(--accent-color)"></i>
+                    雲林縣口湖鄉水井村
+                </p>
+            </div>
+
+            <!-- 欄2：快速連結 -->
+            <div class="col-6 col-md-2">
+                <h6><i class="fa-solid fa-link me-1"></i> 快速連結</h6>
+                <ul>
+                    <li><a href="{% url 'home' %}">首頁</a></li>
+                    <li><a href="{% url 'event_list' %}">活動資訊</a></li>
+                    <li><a href="{% url 'contact' %}">聯絡我們</a></li>
+                    <li><a href="/admin">後台管理</a></li>
+                </ul>
+            </div>
+
+            <!-- 欄3：USR 特色頁 -->
+            <div class="col-6 col-md-3">
+                <h6><i class="fa-solid fa-seedling me-1"></i> USR 特色</h6>
+                <ul>
+                    <li><a href="{% url 'story' %}">水井故事</a></li>
+                    <li><a href="{% url 'aiot' %}">AIoT 科技連結</a></li>
+                    <li><a href="{% url 'nfu_efforts' %}">虎科大師生努力</a></li>
+                    <li><a href="{% url 'ar_guide' %}">AR / 互動導覽</a></li>
+                </ul>
+            </div>
+
+            <!-- 欄4：聯絡資訊 -->
+            <div class="col-12 col-md-3">
+                <h6><i class="fa-solid fa-address-card me-1"></i> 聯絡資訊</h6>
+                <ul>
+                    <li>
+                        <i class="fa-solid fa-phone me-1"></i>
+                        05-6315979
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-clock me-1"></i>
+                        週一至週五 08:30–17:30
+                    </li>
+                    <li>
+                        <a href="https://ossr.nfu.edu.tw" target="_blank">
+                            <i class="fa-solid fa-globe me-1"></i>
+                            虎科大 USR 官網
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+        </div><!-- /row -->
+        <hr style="border-color:#ffffff20; margin-top:2rem;">
+    </div>
+
+    <div class="footer-bottom text-center py-2">
+        © 2026 國立虎尾科技大學 多媒體應用期中考 ‧ 學號 41443104
+        &nbsp;|&nbsp;
+        Powered by Django ＋ PythonAnywhere
+    </div>
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

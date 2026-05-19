@@ -1,0 +1,54 @@
+/* myapp/static/myapp/style.css */
+
+/* 設定整個網頁的背景顏色、字體與行距 */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f6;
+    color: #333333;
+    line-height: 1.6;
+    max-width: 800px;
+    margin: 40px auto; /* 讓內容置中 */
+    padding: 20px;
+}
+
+/* 標題樣式 */
+h1 {
+    color: #2c3e50;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 10px;
+}
+
+h2, h3 {
+    color: #2980b9;
+}
+
+/* 列表樣式 */
+ul {
+    background-color: #ffffff;
+    padding: 20px 40px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* 按鈕風格的超連結 */
+a {
+    display: inline-block;
+    background-color: #3498db;
+    color: #ffffff;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+a:hover {
+    background-color: #2980b9; /* 滑鼠移過去時變深色 */
+}
+
+hr {
+    border: 0;
+    height: 1px;
+    background-color: #ddd;
+    margin: 30px 0;
+}

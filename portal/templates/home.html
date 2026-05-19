@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% load static %}  {% block content %}
+<div id="homeCarousel" class="carousel slide mb-5" data-bs-ride="carousel">
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#homeCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+    <button type="button" data-bs-target="#homeCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+    <button type="button" data-bs-target="#homeCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+  </div>
+  <div class="carousel-inner rounded-3 shadow-sm">
+    <div class="carousel-item active">
+      <img src="{% static 'DSC09230.jpg' %}" class="d-block w-100" alt="水井村風景" style="height: 400px; object-fit: cover;">
+      <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded px-3">
+        <h2 class="fw-bold">歡迎來到水井村</h2>
+        <p>探索水井村的在地故事與科技農村新風貌</p>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <img src=" {% static '1363376471-3630075796.jpg' %}" class="d-block w-100" alt="水哥番茄" style="height: 400px; object-fit: cover;">
+      <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded px-3">
+        <h2 class="fw-bold">好吃的水哥番茄</h2>
+        <p>貧瘠土地裡竟然種出如此美妙滋味的蕃茄，利用著帶鹹的土壤，因為鹽地裡含有鈉成分，巧妙的轉換成蕃茄甜度</p>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <img src="{% static '螢幕擷取畫面 2026-04-17 163954.png' %}" class="d-block w-100" alt="地方文化" style="height: 400px; object-fit: cover;">
+      <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded px-3">
+        <h2 class="fw-bold">地方文化</h2>
+        <p>口湖鄉水井村光雕公共造景，訴說著地方先民靠著人力，克苦鑽井尋找水源。</p>
+      </div>
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#homeCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">上一頁</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#homeCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">下一頁</span>
+  </button>
+</div>
+
+<div class="container text-center mb-5">
+    <h3 class="fw-bold mb-4">虎科大 USR 計畫特色</h3>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body">
+                    <h5 class="card-title text-primary fw-bold">📖 在地故事與導覽</h5>
+                    <p class="card-text text-muted">深入了解水井村在地人的努力過程，以及水井光雕牆的互動導覽解說。</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body">
+                    <h5 class="card-title text-success fw-bold">💻 AIoT 智慧農業</h5>
+                    <p class="card-text text-muted">師生共同建置智慧養殖與水質監測系統，並打造樹藝 AI 作品「水井三寶」。</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body">
+                    <h5 class="card-title text-warning fw-bold">🤖 跨域活動體驗</h5>
+                    <p class="card-text text-muted">推廣在地農產品，舉辦不蒜花、姻緣花體驗，以及 OTTO 與 Matrix 機器人課程。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container mb-5">
+    <div class="p-5 text-center bg-white rounded-5 shadow-lg border">
+        <div class="row justify-content-center align-items-center">
+            <div class="col-md-8">
+                <i class="fa-solid fa-calendar-days fa-3x text-primary mb-3"></i>
+                <h2 class="fw-bold text-dark mb-3">探索最新的水井村活動</h2>
+                <p class="text-muted fs-5 mb-4">
+                    想了解最近有什麼好玩的嗎？<br>
+                    從在地導覽、工藝手作到科技體驗，豐富活動等你來參加！
+                </p>
+                <a href="{% url 'event_list' %}" class="btn btn-primary btn-lg px-5 py-3 rounded-pill shadow-sm fw-bold fs-5 hover-zoom">
+                    <i class="fa-solid fa-rocket me-2"></i> 立即查看最新活動
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .hover-zoom {
+        transition: transform 0.3s ease;
+    }
+    .hover-zoom:hover {
+        transform: scale(1.05); /* 滑鼠移上去會微微放大，增加互動感 */
+    }
+    .rounded-5 {
+        border-radius: 2rem !important; /* 讓外框變得更圓潤 */
+    }
+</style>
+{% endblock %}

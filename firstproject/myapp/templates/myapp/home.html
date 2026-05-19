@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>個人簡介</title>
+    <link rel="stylesheet" href="{% static 'myapp/style.css' %}">
+</head>
+
+<body>
+    <h1>關於我</h1>
+    <p><strong>姓名：</strong>{{ name }}</p>
+    <p><strong>學號：</strong>{{ student_id }}</p>
+    
+    <h3>興趣：</h3>
+    <ul>
+        {% for interest in interests %}
+            <li>{{ interest }}</li>
+        {% endfor %}
+    </ul>
+
+    <hr>
+    <p><a href="{% url 'dream_system' %}">前往查看我最想開發的系統 👉</a></p>
+</body>
+</html>

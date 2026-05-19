@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <section id="story" class="mb-5 py-5 border-bottom">
+        <div class="row align-items-center">
+            <div class="col-md-7">
+                <h2 class="fw-bold mb-3"><i class="fa-solid fa-book-open"></i> 水井故事頁</h2>
+                <p class="lead text-primary fw-bold">從鑿井之村到數位轉型 </p>
+                <p class="text-secondary" style="line-height: 1.8;">
+                    雲林縣口湖鄉水井村歷史源於清康熙年間，因先民葉氏挖掘水井取得淡水而聚集成村。
+                    該村曾飽受海水倒灌之苦，迫使村民發展出獨特的「鑿井」技術，全盛時期高達九成村民從事此業，
+                    早期以「蜘蛛車」工法聞名全臺，是名副其實的「鑿井之村」。
+                </p>
+            </div>
+            <div class="col-md-5">
+                <img src="{% static 'story.jpg' %}" class="img-fluid rounded shadow-lg" alt="水井歷史照片">
+            </div>
+        </div>
+    </section>
+
+
+    <section id="ar" class="mb-5 py-5">
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="p-4 border-start border-4 border-primary bg-white shadow-sm">
+                    <h4 class="fw-bold"><i class="fa-solid fa-vr-cardboard"></i> AR / 互動導覽 </h4>
+                    <p class="text-muted">包含水井光雕牆等智慧導覽設施，透過行動裝置即可與在地景點進行數位互動。 </p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="p-4 border-start border-4 border-warning bg-white shadow-sm">
+                    <h4 class="fw-bold"><i class="fa-solid fa-palette"></i> 活動體驗課程 </h4>
+                    <ul class="list-unstyled text-muted">
+                        <li>• 不蒜花、姻緣花手作體驗</li>
+                        <li>• OTTO 機器人與 Matrix 機器人組裝課程</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="nfu" class="mb-5 py-5 text-center">
+        <h2 class="fw-bold mb-4"><i class="fa-solid fa-graduation-cap"></i> 虎科大師生在 USR 的努力 </h2>
+
+    </section>
+</div>
+<section id="videos" class="mb-5 py-5 bg-dark rounded-4 shadow-lg text-white">
+    <div class="container">
+        <div class="row align-items-center g-5">
+<div class="col-md-6">
+    <div class="ratio ratio-16x9 rounded-4 overflow-hidden shadow-lg border border-secondary d-flex align-items-center justify-content-center">
+        <img src="{% static '1.jpg' %}"
+             class="position-absolute w-100 h-100"
+             style="object-fit: cover; z-index: 1;"
+             alt="影片預覽">
+
+        <div class="position-relative d-flex flex-column align-items-center justify-content-center" style="z-index: 2;">
+            <a href="https://ossr.nfu.edu.tw/zh_tw/practices/getVideoList" target="_blank"
+               class="btn btn-danger rounded-circle d-flex align-items-center justify-content-center animate-pulse"
+               style="width: 80px; height: 80px; text-decoration: none;">
+                <i class="fa-solid fa-play fa-2x text-white"></i>
+            </a>
+            <p class="mt-2 text-white fw-bold" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.8);">
+                點擊觀看實作影片
+            </p>
+        </div>
+    </div>
+</div>
+
+            <div class="col-md-6">
+                <h2 class="fw-bold mb-3"><i class="fa-solid fa-video me-2"></i> USR 實作影片記錄</h2>
+                <p class="lead text-light mb-4">
+                    點擊按鈕觀看虎科大師生在水井村實踐智慧生活科技的影音記錄。
+                </p>
+                <a href="https://ossr.nfu.edu.tw/zh_tw/practices/getVideoList" target="_blank" class="btn btn-primary btn-lg px-5">
+                    前往官方影片清單
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

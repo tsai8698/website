@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5 mb-5">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'home' %}">首頁</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'event_list' %}">活動資訊</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ event.title }}</li>
+        </ol>
+    </nav>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                {% if event.image %}
+                    <img src="{{ event.image.url }}" class="img-fluid w-100" style="max-height: 500px; object-fit: cover;" alt="{{ event.title }}">
+                {% else %}
+                    <div class="bg-secondary text-white d-flex align-items-center justify-content-center" style="height: 400px;">
+                        <i class="fa-regular fa-image fa-5x"></i>
+                    </div>
+                {% endif %}
+
+                <div class="card-body p-4 p-md-5">
+                    <h1 class="fw-bold mb-3">{{ event.title }}</h1>
+
+                    <div class="d-lg-none mb-4">
+                        <p class="text-muted mb-1"><i class="fa-solid fa-calendar-day me-2 text-primary"></i>日期：{{ event.date|date:"Y年m月d日" }}</p>
+                        <p class="text-muted"><i class="fa-solid fa-location-dot me-2 text-danger"></i>地點：水井村實作場域</p>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <div class="event-content" style="line-height: 1.8; font-size: 1.1rem; color: #444;">
+                        {{ event.description|linebreaks }}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="sticky-top" style="top: 100px; z-index: 10;">
+                <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+                    <h5 class="fw-bold mb-4 border-start border-4 border-primary ps-3">活動資訊</h5>
+
+                    <div class="mb-3">
+                        <label class="text-muted small d-block">活動日期</label>
+                        <span class="fw-bold"><i class="fa-regular fa-calendar text-primary me-2"></i>{{ event.date|date:"Y年m月d日" }}</span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="text-muted small d-block">活動地點</label>
+                        <span class="fw-bold"><i class="fa-solid fa-location-dot text-danger me-2"></i>水井村實作場域</span>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'event_list' %}" class="btn btn-outline-secondary rounded-pill">
+                            <i class="fa-solid fa-arrow-left me-2"></i>返回活動列表
+                        </a>
+                        {% if user.is_staff %}
+                        <a href="/admin/portal/event/{{ event.id }}/change/" class="btn btn-light rounded-pill mt-2">
+                            <i class="fa-solid fa-pen-to-square me-2"></i>編輯此活動
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* 讓內容裡的文字自動換行與間距 */
+    .event-content p {
+        margin-bottom: 1.5rem;
+    }
+    .breadcrumb-item a {
+        text-decoration: none;
+        color: #6c757d;
+    }
+    .breadcrumb-item a:hover {
+        color: #0d6efd;
+    }
+    /* 讓側邊欄在捲動時跟隨 (電腦版) */
+    @media (min-width: 992px) {
+        .sticky-top {
+            position: -webkit-sticky;
+            position: sticky;
+        }
+    }
+</style>
+{% endblock %}

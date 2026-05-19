@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}AIoT 科技連結 | 風雲客棧{% endblock %}
+{% block content %}
+<!-- 頁面標題區 -->
+<div class="text-center mb-5">
+    <h2 class="fw-bold"><i class="fa-solid fa-microchip text-success"></i> AIoT 科技連結</h2>
+    <p class="text-muted mt-2">虎科大師生將智慧科技導入水井村，打造智慧農漁業新未來</p>
+    <hr style="width:60px; border-top:3px solid #11CAA0; margin:1rem auto 0;">
+</div>
+
+<!-- 六大主題卡片 -->
+<div class="row g-4 mb-5">
+
+
+
+    <div class="col-md-4 col-sm-6">
+        <div class="card h-100 border-0 shadow-sm p-4 text-center">
+            <i class="fa-solid fa-water fa-3x text-primary mb-3"></i>
+            <h5 class="fw-bold">水質監測系統</h5>
+            <p class="small text-muted">
+                結合 IoT 感測器與雲端平台，將水質數據即時上傳，
+                農民可透過手機 App 隨時查看田間與魚塭狀況。
+            </p>
+           <img src="{% static 'DSC01681.JPG' %}" class="d-block w-100" alt="魚塭" style="height:200px; object-fit:cover; border-radius:10px;">
+        </div>
+    </div>
+
+ 
+
+    <div class="col-md-4 col-sm-6">
+        <div class="card h-100 border-0 shadow-sm p-4 text-center">
+            <i class="fa-solid fa-robot fa-3x text-warning mb-3"></i>
+            <h5 class="fw-bold">水井三寶（樹藝 AI）</h5>
+            <p class="small text-muted">
+                以 AI 影像辨識技術展示水井村三大在地象徵：
+                靈龜、白馬、番花，結合互動裝置讓遊客深入認識在地文化。
+            </p>
+            <img src="{% static '657074954_26384790067824686_660497053205805490_n.jpg' %}" class="d-block w-100" alt="水井三寶" style="height:200px; object-fit:cover; border-radius:10px;">        </div>
+    </div>
+
+
+
+    <div class="col-md-4 col-sm-6">
+        <div class="card h-100 border-0 shadow-sm p-4 text-center">
+            <i class="fa-solid fa-chalkboard-user fa-3x text-secondary mb-3"></i>
+            <h5 class="fw-bold">OTTO 機器人教育</h5>
+            <p class="small text-muted">
+                培訓大學生種子教師，帶著 OTTO 與 Matrix 機器人
+                進入偏鄉學校，讓孩子從動手做中學習程式邏輯與 AI 概念。
+            </p>
+            <img src="{% static 'LINE_ALBUM_OTTO機器人_260415_2.jpg' %}" class="d-block w-100" alt="OTTO機器人" style="height:200px; object-fit:cover; border-radius:10px;">
+        </div>
+    </div>
+
+</div>
+
+<!-- 技術成果統計區 -->
+<div class="rounded-4 p-5 mb-5 text-white text-center" style="background: linear-gradient(135deg, #003049, #11CAA0);">
+    <h4 class="fw-bold mb-4">📊 USR 計畫技術成果</h4>
+    <div class="row g-3">
+        <div class="col-6 col-md-3">
+            <div class="display-6 fw-bold">10+</div>
+            <div class="small mt-1">IoT 感測節點</div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="display-6 fw-bold">3</div>
+            <div class="small mt-1">AI 應用展示</div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="display-6 fw-bold">50+</div>
+            <div class="small mt-1">師生參與人數</div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="display-6 fw-bold">5</div>
+            <div class="small mt-1">合作在地場域</div>
+        </div>
+    </div>
+</div>
+
+<!-- 下一頁引導 -->
+<div class="text-center">
+    <p class="text-muted">想了解師生背後的努力過程？</p>
+    <a href="{% url 'nfu_efforts' %}" class="btn btn-primary px-4">
+        <i class="fa-solid fa-arrow-right me-1"></i> 虎科大師生努力
+    </a>
+</div>
+
+{% endblock %}

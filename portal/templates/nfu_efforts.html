@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold"><i class="fa-solid fa-graduation-cap text-primary"></i> 虎科大師生在 USR 的努力</h2>
+        <p class="text-muted">深耕大學社會責任，實踐學用合一的專業精神</p>
+    </div>
+
+<section id="videos" class="mb-5 py-5 bg-dark rounded-4 shadow-lg text-white">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            
+            <div class="col-md-6">
+                <div class="ratio ratio-16x9 rounded-4 overflow-hidden border border-secondary bg-black position-relative d-flex align-items-center justify-content-center">
+                    <img src="{% static '1.jpg' %}" 
+                         class="position-absolute w-100 h-100" 
+                         style="object-fit: cover; z-index: 1; opacity: 0.7;" 
+                         alt="實作影片預覽">
+                    
+                    <div class="position-relative d-flex align-items-center justify-content-center" style="z-index: 2;">
+                        <div class="rounded-circle p-2 bg-white bg-opacity-25 shadow-lg animate-pulse">
+                            <a href="https://ossr.nfu.edu.tw/zh_tw/practices/getVideoList" target="_blank" 
+                               class="btn btn-danger rounded-circle d-flex align-items-center justify-content-center" 
+                               style="width: 65px; height: 65px; text-decoration: none;">
+                                <i class="fa-solid fa-play fa-2x text-white"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 text-start px-4">
+                <h2 class="fw-bold mb-3"><i class="fa-solid fa-video me-2"></i> USR 實作影音記錄</h2>
+                <p class="lead text-light mb-4" style="line-height: 1.8;">
+                    透過數位鏡頭，見證虎科大師生如何走入水井村，將課堂知識轉化為在地服務的真實力量。
+                </p>
+                <a href="https://ossr.nfu.edu.tw/zh_tw/practices/getVideoList" target="_blank" class="btn btn-primary btn-lg px-4 shadow">
+                    <i class="fa-solid fa-up-right-from-square me-2"></i> 前往 OSSR 官方影片清單
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+    <section class="mb-5">
+        <div class="card border-0 shadow-sm overflow-hidden">
+            <div class="row g-0">
+                <div class="col-md-4">
+                    <img src="{% static '20260408153937894.jpg' %}" class="img-fluid h-100" style="object-fit: cover;" alt="新聞預覽">
+                </div>
+                <div class="col-md-8 p-4">
+                    <span class="badge bg-success mb-2">最新新聞</span>
+                    <h4 class="fw-bold">學生工讀化身講師：實踐學用合一</h4>
+                    <p class="text-secondary">虎科大深耕 USR，讓學生不只是學習者，更在水井村擔任講師，指導社區民眾科技應用。這種「學中做、做中學」的模式，正是我們在風雲客棧計畫中的核心表現。</p>
+                    <a href="https://ossr.nfu.edu.tw/zh_tw/newstrends/getNewsList/usra/-高教深耕USR-虎科大深化大學社會責任　學生工讀化身講師-實踐學用合一-68127334" 
+                       target="_blank" class="btn btn-outline-primary btn-sm">閱讀完整報導</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-6">
+        <div class="p-4 bg-light rounded-4 h-100 shadow-sm border-bottom border-primary border-4">
+            <h5 class="fw-bold text-dark"><i class="fa-solid fa-chalkboard-user me-2 text-primary"></i> 社區科技賦能</h5>
+            <p class="small text-muted">虎科大學生深入水井村，透過 OTTO 機器人組裝課程，將程式邏輯帶入社區，實踐新聞提到的「學生化身講師」精神。</p>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="p-4 bg-light rounded-4 h-100 shadow-sm border-bottom border-info border-4">
+            <h5 class="fw-bold text-dark"><i class="fa-solid fa-microchip me-2 text-info"></i> 水質數據實測</h5>
+            <p class="small text-muted">師生在口湖鄉魚塭佈建 AIoT 監測設備，針對當地的環境特性進行感測器校準，將課堂所學的電子電路與網路技術運用於真實場域。</p>
+        </div>
+    </div>
+</div>
+
+<style>
+@keyframes pulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.7); }
+  70% { transform: scale(1.1); box-shadow: 0 0 0 10px rgba(220, 53, 69, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(220, 53, 69, 0); }
+}
+.animate-pulse { animation: pulse 2s infinite; }
+</style>
+{% endblock %}

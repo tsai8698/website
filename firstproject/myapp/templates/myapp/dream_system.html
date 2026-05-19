@@ -1,0 +1,20 @@
+{% load static %}  
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>夢想系統</title>
+    <link rel="stylesheet" href="{% static 'myapp/style.css' %}">
+</head>
+
+<body>
+    <h1>我最想開發的系統</h1>
+    <h2>系統名稱：{{ system_name }}</h2>
+    
+    <h3>系統說明：</h3>
+    <p>{{ description }}</p>
+
+    <hr>
+    <p><a href="{% url 'home' %}">👈 回到個人簡介</a></p>
+</body>
+</html>

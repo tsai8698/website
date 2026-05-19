@@ -1,0 +1,232 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<style>
+    /* 強制修正頁面顏色 */
+    body {
+        background-color: #f8f9fa !important; /* 淺灰色背景，讓內容更顯眼 */
+        color: #333333 !important; /* 深灰色文字，增加閱讀舒適度 */
+    }
+
+    .timeline-section {
+        background: #ffffff !important; /* 時間軸背景維持純白 */
+        color: #333333 !important;
+    }
+
+    h1, h2, h4 {
+        color: #003049 !important; /* 統一使用虎科深藍色 */
+    }
+
+    .time-badge {
+        background: #003049 !important; /* 時間標籤背景色 */
+        color: #ffffff !important;
+    }
+</style>
+
+<div class="container mt-5">
+    </div>
+<style>
+    /* 專業時間軸 CSS */
+    .timeline-section {
+        padding: 40px 0;
+        background: #ffffff;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+    .timeline {
+        position: relative;
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+    /* 中間那條藍線 */
+    .timeline::after {
+        content: '';
+        position: absolute;
+        width: 4px;
+        background-color: #005088; /* 虎科深藍 */
+        top: 0;
+        bottom: 0;
+        left: 31px;
+        margin-left: -2px;
+        border-radius: 10px;
+    }
+    .timeline-item {
+        padding: 10px 30px 40px 60px;
+        position: relative;
+        background-color: inherit;
+        width: 100%;
+    }
+    /* 時間圓點 */
+    .timeline-item::after {
+        content: '';
+        position: absolute;
+        width: 24px;
+        height: 24px;
+        left: 17px;
+        background-color: #fff;
+        border: 4px solid #11CAA0; /* 科技綠 */
+        top: 15px;
+        border-radius: 50%;
+        z-index: 1;
+        transition: 0.3s;
+    }
+    .timeline-item:hover::after {
+        background-color: #11CAA0;
+        transform: scale(1.2);
+    }
+    .time-badge {
+        display: inline-block;
+        padding: 4px 15px;
+        background: #005088;
+        color: white;
+        border-radius: 20px;
+        font-weight: bold;
+        font-size: 0.9rem;
+        margin-bottom: 10px;
+    }
+    .history-card {
+        padding: 25px;
+        background: #f8f9fa;
+        border-radius: 15px;
+        border: none;
+        transition: 0.3s;
+    }
+    .history-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    .history-img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 10px;
+        margin-top: 15px;
+    }
+</style>
+
+<div class="container mt-5">
+    <div class="text-center mb-5">
+        <h1 class="fw-bold display-5">水井歷史脈絡</h1>
+        <p class="lead text-muted">從鑿井之魂到智慧農漁業的數位轉型</p>
+        <hr class="mx-auto" style="width: 100px; border: 2px solid #11CAA0;">
+    </div>
+
+    <div class="timeline-section">
+        <div class="timeline">
+
+            <div class="timeline-item">
+                <span class="time-badge">清康熙年間</span>
+                <div class="history-card shadow-sm">
+                    <h4 class="fw-bold"><i class="fa-solid fa-water"></i> 鑿井業的萌芽</h4>
+                    <p>水井村早期因地勢低窪且水資源匱乏，先民葉氏來此挖掘水井取得淡水，因此聚集成村。這也開啟了水井村與地下水共生的命運。</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <span class="time-badge">1920s - 日治時期</span>
+                <div class="history-card shadow-sm">
+                    <h4 class="fw-bold"><i class="fa-solid fa-gear"></i> 柴井車 (蜘蛛車) 的誕生</h4>
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <p>村民參考日本工法改良，研發出結構簡易、就地取材的「柴井車」。因外型酷似蜘蛛，被暱稱為「蜘蛛車」。</p>
+                        </div>
+                        <div class="col-md-4">
+                            <img src="{% static 'story.jpg' %}" class="history-img" alt="蜘蛛車">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <span class="time-badge">1950s - 戰後初期</span>
+                <div class="history-card shadow-sm">
+                    <h4 class="fw-bold"><i class="fa-solid fa-people-group"></i> 全盛時期：水井人攏出去賺食</h4>
+                    <p>全盛時期村內有高達九成的男丁出外從事鑿井。蜘蛛車工法聞名全臺，水井村成為台灣鑿井技術最重要的搖籃。</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <span class="time-badge">1970s - 經濟起飛</span>
+                <div class="history-card shadow-sm">
+                    <h4 class="fw-bold"><i class="fa-solid fa-fish"></i> 農漁牧綜合經營</h4>
+                    <p>隨著地下水管制與機械化，水井村從鑿井產業逐漸轉型為以養豬、養殖漁業為主的經濟模式，再次展現村民的適應力。</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <span class="time-badge">2026 - 虎科大 USR</span>
+                <div class="history-card shadow-sm border-start border-4 border-info">
+                    <h4 class="fw-bold text-primary"><i class="fa-solid fa-microchip"></i> 數位轉型：風雲客棧</h4>
+                    <p>虎科大師生進駐，導入 AIoT 智慧養殖技術，並透過數位入口平台保存珍貴歷史，開創智慧生活新局面。</p>
+                        <img src="{% static 'DSC01603 (1).JPG' %}" class="history-img" alt="尚虎雲">
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <section id="three-treasures" class="py-5">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold"><i class="fa-solid fa-gem text-warning"></i> 水井三寶：在地文化的守護者</h2>
+        <p class="text-muted">融合信仰與自然的在地印記</p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0 hover-lift">
+                <div class="p-4 text-center">
+                    <i class="fa-solid fa-shield-halved fa-3x text-success mb-3"></i>
+                    <h4 class="fw-bold">靈龜傳奇</h4>
+                    <p class="badge bg-success">玄天上帝神獸</p>
+                    <p class="text-secondary mt-2">
+                        水井村與玄天上帝信仰深厚，靈龜被視為守護村莊的風水神獸，象徵長壽與祥瑞，是村民心中不可侵犯的守護靈。
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0 hover-lift">
+                <div class="p-4 text-center">
+                    <i class="fa-solid fa-horse fa-3x text-primary mb-3"></i>
+                    <h4 class="fw-bold">神蹟白馬</h4>
+                    <p class="badge bg-primary">李府千歲座騎</p>
+                    <p class="text-secondary mt-2">
+                        相傳為李府千歲的靈感座騎，在地方傳說中多次顯聖指引村民避禍，代表著神明的恩澤與地方信仰的堅貞。
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0 hover-lift">
+                <div class="p-4 text-center">
+                    <i class="fa-solid fa-leaf fa-3x text-warning mb-3"></i>
+                    <h4 class="fw-bold">百年番花</h4>
+                    <p class="badge bg-warning text-dark">百年雞蛋花樹</p>
+                    <p class="text-secondary mt-2">
+                        村內屹立百年的雞蛋花樹（番花），見證了水井村百年的興衰，不僅是自然景觀，更是連結老中青三代人的記憶載體。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .hover-lift {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .hover-lift:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
+    }
+</style>
+    <div class="text-center mt-5 mb-5 p-4 bg-light rounded-4">
+        <h4 class="fw-bold mb-3">想看更多師生實作細節嗎？</h4>
+        <a href="{% url 'nfu_efforts' %}" class="btn btn-primary btn-lg">
+            <i class="fa-solid fa-graduation-cap me-2"></i> 師生在 USR 的努力過程
+        </a>
+    </div>
+</div>
+{% endblock %}
